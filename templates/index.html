@@ -1,11 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Check-off Lab</title>
 </head>
+
 <body>
-    
+    <main>
+        <form method="POST" action="{{ url_for('index') }}">
+            <label for="username">Et brukernavn</label>
+            <input name="username" type="text" placeholder="Brukernavn...">
+
+            <label for="email">En epost</label>
+            <input name="email" type="email" placeholder="Epost...">
+
+            <label for="password">Et passord</label>
+            <input name="password" type="password" placeholder="Passord...">
+
+            <input type="submit">
+        </form>
+
+        <p>Ditt brukernavn er: {{ username }}</p>
+
+        {% if session['username'] %}
+        <a href="{{url_for('logout')}}">Log out</a>
+        {% endif %}
+
+        {% for i in db_info %}
+        <p>brukernavn: {{ i[1] }}</p>
+        <p>email: {{ i[2] }}</p>
+        {% endfor %}
+
+    </main>
 </body>
+
 </html>
