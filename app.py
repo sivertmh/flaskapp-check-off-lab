@@ -1,9 +1,8 @@
-# Dotenv
 import os
 from dotenv import load_dotenv, dotenv_values
-# Flask
-from flask import Flask, app, render_template, request
+from flask import Flask, render_template, request
 import mysql.connector
+from waitress import serve
 
 load_dotenv()
 
