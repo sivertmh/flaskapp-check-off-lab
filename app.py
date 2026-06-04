@@ -5,6 +5,8 @@ from dotenv import load_dotenv, dotenv_values
 from flask import Flask, app, render_template, request
 import mysql.connector
 
+load_dotenv()
+
 app = Flask(__name__)
 
 conn = mysql.connector.connect(
